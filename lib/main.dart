@@ -1,18 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:new1/provider.dart';
-import 'package:provider/provider.dart';
 
 import 'home_view.dart';
 
 void main() {
-  runApp(
-    ChangeNotifierProvider(
-      create: (context) => CounterProvider(),
-      child: const MyApp(),
-    ),
-  );
+  runApp(const MyApp());
 }
-
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -21,10 +13,15 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      title: 'Mypcot Dashboard',
+
+      theme: ThemeData(
+        fontFamily: 'Roboto',
+        scaffoldBackgroundColor: Colors.white,
+        useMaterial3: true,
+      ),
+
       home: const MyHomeScreen(),
     );
   }
 }
-
-
-
